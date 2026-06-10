@@ -1,11 +1,16 @@
 
 int n = 5;
 
-int [n]ball;
-int [n]ballx;
-int [n]bally;
-int [n]ballvx;
-int [n]ballvy;
+float [] ball;
+float [] ballx;
+float [] bally;
+float [] ballvx;
+float [] ballvy;
+
+float balld = 50;
+
+float strength = 0;
+float f = .1;
 
 
 int mode;
@@ -17,24 +22,35 @@ final int gameover = 3;
 final int options = 4;
 
 void setup(){
+  
+  mode = game;
+  
+  ball = new float[n];
+  ballx = new float[n];
+  bally = new float[n];
+  ballvx = new float[n];
+  ballvy = new float[n];
+  
   int i = 0;
   while (i < n){
     ball[i] = i;
-    ballx[i] = i * 5 + 100;
+    ballx[i] = i * 100 + 300;
     bally[i] = height/2;
+    ballvx[i] = 0;
+    ballvy[i] = 0;
+    i++;
   }
   
 
   
   
-  mode = game;
+  
   
   size(1200, 800);
   
 }
 
 void draw(){
-  
   
   if (mode == intro){
     intro();
