@@ -1,5 +1,5 @@
 
-int n = 5;
+int n = 8;
 
 float [] ball;
 float [] ballx;
@@ -10,7 +10,7 @@ float [] ballvy;
 float balld = 50;
 
 float strength = 0;
-float f = .1;
+float f = .05;
 
 
 int mode;
