@@ -7,10 +7,15 @@ float [] bally;
 float [] ballvx;
 float [] ballvy;
 
+float tempvx;
+float tempvy;
+
 float balld = 50;
 
 float strength = 0;
 float f = .05;
+
+boolean moving = false;
 
 
 int mode;

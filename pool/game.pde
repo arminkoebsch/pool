@@ -1,8 +1,28 @@
 void game() {
-  print(ballvx[0]);
-  
+
+
+  int i = 0;
+  int c = 0;
+  while (i < n) {//prevents play while balls are moving
+    if (ballvx[i] == 0 && ballvy[i] == 0) {
+      c++;
+    }
+
+    i++;
+  }
+
+  if (c == n) {
+    moving = false;
+    
+  } else {
+    moving = true;
+  }
+
+  print(c);
+
+
   background(#42D340);
-  
+
   //background 1000, 500
   noStroke();
   fill(#24FFFA);
@@ -11,12 +31,12 @@ void game() {
   rect(0, 0, 100, height);
   rect(1100, 0, 100, height);
 
-  int i = 0;
+  i = 0;
   while (i < n) {
     stroke(5);
     if (i == 0) {
       fill(255);
-    } else{
+    } else {
       fill(0);
     }
     circle(ballx[i], bally[i], balld);//drawing
@@ -33,24 +53,29 @@ void game() {
       ballvx[i] = 0;
       ballvy[i] = 0;
     }
-    
+
     if (ballx[i] - balld/2 < 100 || ballx[i] + balld/2 > 1100) {//edge bouncing
       ballvx[i] = ballvx[i] * -1;
     }
     if (bally[i] - balld/2 < 150 || bally[i] + balld/2 > 650) {
       ballvy[i] = ballvy[i] * -1;
     }
-    
+
     int b = 0;
-    while (b < n){
-      if (b != i && dist(ballx[i], bally[i], ballx[b], bally[b]) < balld){//balls bouncing
-      
-        ballvx[i] = (ballx[i] - ballx[b]) / balld - abs(ballvx[i]);
-        ballvy[i] = (bally[i] - bally[b]) / balld - abs(ballvy[i]);
-        
-        
-        
-        //ballvx[b] = (ballx[b] - ballx[i]) / balld - (abs(ballvx[i])) * -1;
+    while (b < n) {
+      if (b != i && dist(ballx[i], bally[i], ballx[b], bally[b]) < balld) {//balls bouncing
+
+        tempvx = ballvx[i]/2;
+        tempvy = ballvy[i]/2;
+
+        ballvx[i] = ((ballx[i] - ballx[b]) / 10);
+        ballvy[i] = ((bally[i] - bally[b]) / 10);
+
+        //ballvx[i] = ballvx[i] + tempvx;//momentum
+        //ballvy[i] = ballvy[i] + tempvy;
+
+
+        //ballvx[b] = (ballx[b] - ballx[i]) / ballvx[i] = ballvx[i] + tempvx;;
         //ballvy[b] = (bally[b] - bally[i]) / balld - (abs(ballvy[i])) * -1;
       }
       b++;
@@ -64,14 +89,15 @@ void game() {
     if (strength < 30) {
       strength = strength + .1;
     }
-  } else {
+  } else if (moving == false) {
     strength = 0;
   }
 }
 
 void gameClicks() {
 
-
-  ballvx[0] = ((ballx[0] - mouseX) / dist(mouseX, mouseY, ballx[0], bally[0])) * strength;
-  ballvy[0] = ((bally[0] - mouseY) / dist(mouseX, mouseY, ballx[0], bally[0])) * strength;
+  if (moving == false) {
+    ballvx[0] = ((ballx[0] - mouseX) / dist(mouseX, mouseY, ballx[0], bally[0])) * strength;
+    ballvy[0] = ((bally[0] - mouseY) / dist(mouseX, mouseY, ballx[0], bally[0])) * strength;
+  }
 }
