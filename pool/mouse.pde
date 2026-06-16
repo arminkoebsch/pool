@@ -10,4 +10,8 @@ void mouseReleased(){
   }else if (mode == options){
     optionsClicks();
   }
+  
+  if (moving == false) {
+    turn = !turn;
+  }
 }

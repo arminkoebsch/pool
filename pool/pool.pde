@@ -6,11 +6,27 @@ float [] ballx;
 float [] bally;
 float [] ballvx;
 float [] ballvy;
+boolean [] ballalive;
+
+float [] holex;
+float [] holey;
+float holed = 90;
+
+int h = 6;
+
+float tempvx;
+float tempvy;
 
 float balld = 50;
 
 float strength = 0;
 float f = .05;
+
+boolean moving = false;
+
+boolean turn = false;
+int p1score = 0;
+int p2score = 0;
 
 
 int mode;
@@ -30,6 +46,10 @@ void setup(){
   bally = new float[n];
   ballvx = new float[n];
   ballvy = new float[n];
+  ballalive = new boolean[n];
+  
+  holex = new float[h];
+  holey = new float[h];
   
   int i = 0;
   while (i < n){
@@ -38,10 +58,28 @@ void setup(){
     bally[i] = height/2;
     ballvx[i] = 0;
     ballvy[i] = 0;
+    ballalive[i] = true;
     i++;
   }
   
-
+  holex[0] = 100;
+  holey[0] = 150;
+  
+  holex[1] = width/2;
+  holey[1] = 150;
+  
+  holex[2] = 1100;
+  holey[2] = 150;
+  
+  holex[3] = 100;
+  holey[3] = 650;
+  
+  holex[4] = width/2;
+  holey[4] = 650;
+  
+  holex[5] = 1100;
+  holey[5] = 650;
+  
   
   
   
