@@ -11,7 +11,5 @@ void mouseReleased(){
     optionsClicks();
   }
   
-  if (moving == false) {
-    turn = !turn;
-  }
+  
 }

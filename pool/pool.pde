@@ -1,5 +1,5 @@
 
-int n = 8;
+int n = 10;
 
 float [] ball;
 float [] ballx;
@@ -23,10 +23,12 @@ float strength = 0;
 float f = .05;
 
 boolean moving = false;
+boolean Pmoving = false;
 
 boolean turn = false;
 int p1score = 0;
 int p2score = 0;
+String winner = "Draw";
 
 
 int mode;
@@ -54,7 +56,7 @@ void setup(){
   int i = 0;
   while (i < n){
     ball[i] = i;
-    ballx[i] = i * 100 + 300;
+    ballx[i] = i * 100 + 150;
     bally[i] = height/2;
     ballvx[i] = 0;
     ballvy[i] = 0;

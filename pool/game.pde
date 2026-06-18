@@ -110,6 +110,11 @@ void game() {
             ballalive[i] = false;
             ballvx[i] = 0;
             ballvy[i] = 0;
+            if (turn == true){
+              p1score++;
+            }else{
+              p2score++;
+            }
             
           }
         }
@@ -133,9 +138,35 @@ void game() {
     strength = 0;
   }
   
+  
+  if (Pmoving == true && moving == false){
+    turn = !turn;
+  }
+  Pmoving = moving;
+  
   textSize(50);
   textAlign(CENTER, CENTER);
   text(p1score, 100, 50);
+  text(p2score, 1100, 50);
+  
+  if (p1score > n/2){
+    winner = "B";
+    mode = gameover;
+  }
+  if (p2score > n/2){
+    winner = "R";
+    mode = gameover;
+  }
+  if (p1score == n/2 && p2score == n/2){
+    winner = "D";
+    mode = gameover;
+  }
+  
+  fill(#F57E2F);
+  rect(50, 725, strength*36.66666, 50);
+  
+  noFill();
+  rect(50, 725, 1100, 50);
 }
 
 void gameClicks() {
